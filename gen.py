@@ -14,7 +14,7 @@ def piece(L, handle=False):
     parts=[]
     for y in (0, W-RAIL_W):
         parts.append(Manifold.cube([L, RAIL_W, RAIL_H]).translate([0,y,0]))
-    end = L - (12 if handle else 0)
+    end = L - (20 if handle else 0)
     n = int((L-PITCH/2)//PITCH)+1
     xs = [PITCH/2 + i*PITCH for i in range(n) if PITCH/2+i*PITCH <= end-BAR_W]
     for k,x in enumerate(xs):
@@ -29,12 +29,11 @@ def piece(L, handle=False):
     for x in (0, L-BAR_W):
         parts.append(Manifold.cube([BAR_W, W, BAR_Z1-BAR_Z0]).translate([x,0,BAR_Z0]))
     if handle:
-        # trekoog aan het eind: verticale ring in XZ-vlak
-        ro, ri, t = 7.0, 4.0, 3.0
-        ring = (Manifold.cylinder(t, ro, ro, 48) - Manifold.cylinder(t, ri, ri, 48))
-        ring = ring.rotate([90,0,0]).translate([L-ro-1, W/2 + t/2, H-ro])
-        post = Manifold.cube([2*ro-4, t, H-ro]).translate([L-2*ro+1, W/2-t/2, 0])
-        parts += [ring, post]
+        # plat trekoog in het vlak van het frame, zodat het stuk ook
+        # ondersteboven (pinnen naar beneden) gebruikt kan worden
+        ro, ri, t = 9.0, 5.5, 3.0
+        ring = Manifold.cylinder(t, ro, ro, 64) - Manifold.cylinder(t, ri, ri, 64)
+        parts.append(ring.translate([L-ro, W/2, 0]))
     m = Manifold.compose(parts) if False else parts[0]
     for p in parts[1:]: m = m + p
     return m

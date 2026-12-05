@@ -16,7 +16,7 @@
 
 ## Bestanden
 - `stl/proefstuk_42mm.stl`: kort proefstuk om de pasvorm te testen (breedte en hoogte goedgekeurd)
-- `stl/haarvanger_per_kant_280mm.stl`: 2× printen, één per kant, trekoog aan de kant van het putje
+- `stl/haarvanger_per_kant_280mm.stl`: 2× printen, één per kant. Print met het frame op het bed (pinnen omhoog) en leg hem **ondersteboven** in de goot (pinnen naar beneden), met het platte trekoog aan de kant van het putje
 - `gen.py`: genereert de STL's (parameters bovenin het bestand)
 
 ## Printinstellingen
