@@ -6,11 +6,13 @@
 - Binnenbreedte 58 mm, diepte 25 mm
 - Rooster 690 mm lang, afvoerputje 120 mm → ca. 285 mm vrij per kant
 
-## Ontwerp (v1)
-- Rijen taps toelopende pinnetjes (14 mm hoog, 4 mm hart-op-hart) om de 20 mm
+## Ontwerp (v2)
+- Rijen stevige, taps toelopende pinnen (4 → 2,8 mm dik, 14 mm hoog) om de 33 mm
+- 5 en 4 pinnen om en om per rij (9 mm hart-op-hart), zodat de rijen verspringen
 - Dwarsbalkjes 1,5 mm boven de bodem, zodat het water eronderdoor loopt
 - Breedte 52 mm (ruimte voor de zijkanten van het U-rooster)
 - Delen van 135 mm, passen op elke Snapmaker 2.0 (A150/A250/A350)
+- v1 had veel dunne pinnen (1,4–2,4 mm) en was te kwetsbaar
 
 ## Bestanden
 - `stl/proefstuk_42mm.stl`: kort proefstuk om de pasvorm te testen

@@ -3,24 +3,27 @@ from manifold3d import Manifold, CrossSection
 # ---- parameters (mm) ----
 W      = 52.0   # breedte inzetstuk (goot 58 - U-rooster - speling)
 H      = 14.0   # hoogte pinnen
-RAIL_W, RAIL_H = 3.0, 3.0
-BAR_W, BAR_Z0, BAR_Z1 = 2.0, 1.5, 3.0   # dwarsbalk, 1.5 mm vrij boven bodem voor water
-PITCH  = 20.0   # afstand tussen kamrijen
-PIN_SP = 4.0    # hart-op-hart pinnen
-PIN_D0, PIN_D1 = 2.4, 1.4
+RAIL_W, RAIL_H = 4.0, 3.0
+BAR_W, BAR_Z0, BAR_Z1 = 4.0, 1.5, 3.5   # dwarsbalk, 1.5 mm vrij boven bodem voor water
+PITCH  = 33.0   # afstand tussen pinrijen
+PIN_SP = 9.0    # hart-op-hart pinnen
+PIN_D0, PIN_D1 = 4.0, 2.8               # v2: dikkere, stevigere pinnen
+STAGGER = True                          # pinnen om-en-om verspringen per rij
 SEG    = 2.0  # 
 def piece(L, handle=False):
     parts=[]
     for y in (0, W-RAIL_W):
         parts.append(Manifold.cube([L, RAIL_W, RAIL_H]).translate([0,y,0]))
+    end = L - (12 if handle else 0)
     n = int((L-PITCH/2)//PITCH)+1
-    xs = [PITCH/2 + i*PITCH for i in range(n) if PITCH/2+i*PITCH <= L-BAR_W]
-    for x in xs:
+    xs = [PITCH/2 + i*PITCH for i in range(n) if PITCH/2+i*PITCH <= end-BAR_W]
+    for k,x in enumerate(xs):
         parts.append(Manifold.cube([BAR_W, W, BAR_Z1-BAR_Z0]).translate([x-BAR_W/2,0,BAR_Z0]))
-        npins = int((W-2*RAIL_W)//PIN_SP)
+        npins = int((W-2*RAIL_W)//PIN_SP) + 1
+        if STAGGER and k%2: npins -= 1
         y0 = (W-(npins-1)*PIN_SP)/2
         for j in range(npins):
-            c = Manifold.cylinder(H, PIN_D0/2, PIN_D1/2, 16).translate([x, y0+j*PIN_SP, 0])
+            c = Manifold.cylinder(H, PIN_D0/2, PIN_D1/2, 24).translate([x, y0+j*PIN_SP, 0])
             parts.append(c)
     # end caps (short crossbars at ends, low) for stiffness
     for x in (0, L-BAR_W):
