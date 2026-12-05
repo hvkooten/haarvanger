@@ -18,8 +18,14 @@
 - `stl/haarvanger_deel_B_met_trekoog_135mm.stl`: 2× printen, trekoog aan de kant van het putje
 - `gen.py`: genereert de STL's (parameters bovenin het bestand)
 
-## Printinstellingen (PLA)
-Laagdikte 0,2 mm, 3 wanden, 100% infill, geen support.
+## Printinstellingen
+Aanbevolen: **PETG** (vervormt niet door warm douchewater, PLA wel op den duur).
+
+- Laagdikte 0,2 mm, 3 wanden, 100% infill, geen support
+- PETG: nozzle 235 °C, bed 75 °C, snelheid ca. 40 mm/s, koelventilator 30–50%
+- Retractie aan (PETG draadt makkelijk tussen de pinnetjes)
+- Een dun laagje lijmstift op het bed, zodat PETG er weer af komt
+- PLA kan ook: nozzle 205 °C, bed 60 °C
 
 ## STL's opnieuw genereren
 ```
