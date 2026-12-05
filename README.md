@@ -11,13 +11,12 @@
 - 5 en 4 pinnen om en om per rij (9 mm hart-op-hart), zodat de rijen verspringen
 - Dwarsbalkjes 1,5 mm boven de bodem, zodat het water eronderdoor loopt
 - Breedte 52 mm (ruimte voor de zijkanten van het U-rooster)
-- Delen van 135 mm, passen op elke Snapmaker 2.0 (A150/A250/A350)
+- Eén stuk van 280 mm per kant (past op de Snapmaker 2.0 A350, bed 320 × 350 mm)
 - v1 had veel dunne pinnen (1,4–2,4 mm) en was te kwetsbaar
 
 ## Bestanden
-- `stl/proefstuk_42mm.stl`: kort proefstuk om de pasvorm te testen
-- `stl/haarvanger_deel_A_135mm.stl`: 2× printen
-- `stl/haarvanger_deel_B_met_trekoog_135mm.stl`: 2× printen, trekoog aan de kant van het putje
+- `stl/proefstuk_42mm.stl`: kort proefstuk om de pasvorm te testen (breedte en hoogte goedgekeurd)
+- `stl/haarvanger_per_kant_280mm.stl`: 2× printen, één per kant, trekoog aan de kant van het putje
 - `gen.py`: genereert de STL's (parameters bovenin het bestand)
 
 ## Printinstellingen

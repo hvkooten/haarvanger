@@ -43,7 +43,7 @@ def save(m, fn):
     tm = trimesh.Trimesh(me.vert_properties[:,:3], me.tri_verts)
     tm.export(fn); return tm
 out = sys.argv[1]
-t=save(piece(135, handle=False), f"{out}/haarvanger_deel_A_135mm.stl")
-t2=save(piece(135, handle=True), f"{out}/haarvanger_deel_B_met_trekoog_135mm.stl")
+LEN = 280.0  # per kant: (690 - 120) / 2 = 285 mm vrij, 5 mm speling
+t=save(piece(LEN, handle=True), f"{out}/haarvanger_per_kant_280mm.stl")
 t3=save(piece(42), f"{out}/proefstuk_42mm.stl")
-for x in (t,t2,t3): print(x.bounds.tolist(), x.is_watertight)
+for x in (t,t3): print(x.bounds.tolist(), x.is_watertight)
