@@ -1,0 +1,28 @@
+# Haarvanger douchegoot
+
+3D-printbare haarvanger (kam-inzetstuk) voor een douchegoot met U-vormig rooster en afvoerputje in het midden. Te printen op een Snapmaker 2.0.
+
+## Maten van de goot
+- Binnenbreedte 58 mm, diepte 25 mm
+- Rooster 690 mm lang, afvoerputje 120 mm → ca. 285 mm vrij per kant
+
+## Ontwerp (v1)
+- Rijen taps toelopende pinnetjes (14 mm hoog, 4 mm hart-op-hart) om de 20 mm
+- Dwarsbalkjes 1,5 mm boven de bodem, zodat het water eronderdoor loopt
+- Breedte 52 mm (ruimte voor de zijkanten van het U-rooster)
+- Delen van 135 mm, passen op elke Snapmaker 2.0 (A150/A250/A350)
+
+## Bestanden
+- `stl/proefstuk_42mm.stl`: kort proefstuk om de pasvorm te testen
+- `stl/haarvanger_deel_A_135mm.stl`: 2× printen
+- `stl/haarvanger_deel_B_met_trekoog_135mm.stl`: 2× printen, trekoog aan de kant van het putje
+- `gen.py`: genereert de STL's (parameters bovenin het bestand)
+
+## Printinstellingen (PLA)
+Laagdikte 0,2 mm, 3 wanden, 100% infill, geen support.
+
+## STL's opnieuw genereren
+```
+pip install manifold3d trimesh numpy
+python3 gen.py stl
+```
